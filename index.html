@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>GharSense | A happier, smarter home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <main id="authScreen" class="auth-screen">
+    <section class="auth-card">
+      <div class="brand-mark">G</div>
+      <p class="eyebrow">A SMARTER WAY TO MANAGE HOME</p>
+      <h1>GharSense</h1>
+      <p class="muted">A happier, smarter home.</p>
+
+      <div class="auth-tabs">
+        <button class="tab active" id="loginTab">Sign in</button>
+        <button class="tab" id="signupTab">Create account</button>
+      </div>
+
+      <form id="authForm">
+        <label>Full name</label>
+        <input id="authName" placeholder="Your name" autocomplete="name" hidden>
+        <label>Email address</label>
+        <input id="authEmail" type="email" placeholder="you@example.com" required autocomplete="email">
+        <label>Password</label>
+        <input id="authPassword" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="current-password">
+        <button class="btn primary full" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <button class="btn google full" id="googleBtn">Continue with Google</button>
+      <p class="small muted">Your household data is private to your family.</p>
+      <p id="authError" class="error"></p>
+    </section>
+  </main>
+
+  <main id="familyScreen" class="auth-screen hidden">
+    <section class="auth-card">
+      <div class="brand-mark">G</div>
+      <p class="eyebrow">LET'S SET UP YOUR HOME</p>
+      <h2>Welcome to GharSense</h2>
+      <p class="muted">Create a household to get started.</p>
+      <form id="createFamilyForm">
+        <label>Household name</label>
+        <input id="familyName" placeholder="e.g. The Sharma Home" required>
+        <label>City</label>
+        <input id="familyCity" placeholder="e.g. Bengaluru">
+        <label>Monthly household budget (₹)</label>
+        <input id="familyBudget" type="number" min="0" placeholder="15000">
+        <button class="btn primary full" type="submit">Create my household</button>
+      </form>
+      <div class="divider-text">OR</div>
+      <form id="joinFamilyForm">
+        <label>Join using household ID</label>
+        <input id="joinHouseholdId" placeholder="Ask your household owner for the ID" required>
+        <button class="btn secondary full" type="submit">Join household</button>
+      </form>
+      <p class="small muted">Joining requires an active invitation or approval from the household owner.</p>
+      <button class="text-btn" id="signOutSetup">Sign out</button>
+      <p id="familyError" class="error"></p>
+    </section>
+  </main>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small-mark">G</div>
+        <div><strong>GharSense</strong><span>A smarter home</span></div>
+      </div>
+      <div class="household-label" id="sidebarHousehold">My household</div>
+      <nav id="mainNav">
+        <button class="nav-link active" data-page="dashboard">⌂ <span>Overview</span></button>
+        <button class="nav-link" data-page="inventory">▦ <span>Inventory</span></button>
+        <button class="nav-link" data-page="forecast">⌁ <span>Consumption forecast</span></button>
+        <button class="nav-link" data-page="prices">₹ <span>Market prices</span></button>
+        <button class="nav-link" data-page="budget">◷ <span>Budget forecast</span></button>
+        <button class="nav-link" data-page="shopping">☷ <span>Shopping list</span></button>
+        <button class="nav-link" data-page="expenses">＋ <span>Expenses</span></button>
+        <button class="nav-link" data-page="scenarios">◇ <span>Scenario planner</span></button>
+        <button class="nav-link" data-page="family">♧ <span>Family</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-page="settings">⚙ <span>Settings</span></button>
+        <button class="nav-link" id="logoutBtn">↪ <span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">YOUR HOUSEHOLD</p>
+          <h2 id="pageTitle">Overview</h2>
+        </div>
+        <div class="topbar-right">
+          <span id="todayLabel" class="muted"></span>
+          <button class="profile-button" id="profileBtn"><span id="userInitial">U</span></button>
+        </div>
+      </header>
+
+      <div id="profileMenu" class="profile-menu hidden">
+        <strong id="profileName">User</strong>
+        <span id="profileEmail" class="small muted"></span>
+        <button id="switchHouseholdBtn">Household details</button>
+        <button id="profileLogoutBtn">Sign out</button>
+      </div>
+
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-banner">
+            <div><p class="eyebrow">YOUR HOME, IN SYNC</p><h1 id="welcomeTitle">A little more organised.</h1>
+              <p>Understand what your household uses, spends and needs next.</p></div>
+            <div class="banner-art">⌂</div>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card"><span>Items tracked</span><strong id="statItems">0</strong><small>In your inventory</small></article>
+            <article class="stat-card"><span>Estimated stock value</span><strong id="statStockValue">₹0</strong><small>Based on recorded prices</small></article>
+            <article class="stat-card"><span>This month's expenses</span><strong id="statExpenses">₹0</strong><small>Recorded household spending</small></article>
+            <article class="stat-card"><span>Low-stock items</span><strong id="statLowStock">0</strong><small>At or below minimum stock</small></article>
+          </div>
+          <div class="two-column">
+            <article class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">ATTENTION</p><h3>Restock reminders</h3></div><button class="text-btn" data-goto="inventory">View inventory →</button></div>
+              <div id="lowStockList" class="empty-state">Your inventory reminders will appear here.</div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h3>Household updates</h3></div></div>
+              <div id="recentActivity" class="empty-state">Your recent updates will appear here.</div>
+            </article>
+          </div>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">GETTING STARTED</p><h3>Build your household history</h3></div></div>
+            <p class="muted">Add your current stock, record purchases and update stock periodically. GharSense uses these records to estimate consumption and make forecasts.</p>
+            <div class="action-row"><button class="btn primary" data-goto="inventory">Add inventory</button><button class="btn secondary" data-goto="expenses">Record expense</button><button class="btn secondary" data-goto="shopping">Open shopping list</button></div>
+          </article>
+        </section>
+
+        <section class="page" id="page-inventory">
+          <div class="page-intro"><div><h2>Household inventory</h2><p>Keep track of what you have at home.</p></div><button class="btn primary" id="addItemBtn">＋ Add item</button></div>
+          <div class="filter-row"><input id="inventorySearch" placeholder="Search items..."><select id="categoryFilter"><option value="">All categories</option><option>Groceries</option><option>Dairy</option><option>Cleaning</option><option>Personal care</option><option>Other</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>Item</th><th>Category</th><th>Current stock</th><th>Minimum</th><th>Unit price</th><th>Status</th><th>Actions</th></tr></thead><tbody id="inventoryRows"></tbody></table></div>
+          <p class="small muted">Use “Stock check” to record a new physical stock count. Use “Purchase” when you buy more.</p>
+        </section>
+
+        <section class="page" id="page-forecast">
+          <div class="page-intro"><div><h2>Consumption forecast</h2><p>Estimate usage, stock run-out and when to restock.</p></div></div>
+          <div class="panel">
+            <div class="filter-row"><select id="forecastItem"><option value="">Select an item</option></select><select id="forecastPeriod"><option value="30">Next 30 days</option><option value="60">Next 60 days</option><option value="90">Next 90 days</option></select><button class="btn primary" id="runForecastBtn">Calculate forecast</button></div>
+            <div id="forecastResult" class="empty-state">Choose an item to see its forecast. More stock records improve accuracy.</div>
+          </div>
+          <div class="panel"><h3>How the estimate works</h3><p class="muted">Consumption is estimated from opening stock + purchases − closing stock over recorded intervals. The app does not treat missing records as zero usage. Forecasts are shown only when sufficient usable history exists.</p></div>
+        </section>
+
+        <section class="page" id="page-prices">
+          <div class="page-intro"><div><h2>Market price tracker</h2><p>Record observed prices and compare changes over time.</p></div><button class="btn primary" id="addPriceBtn">＋ Record price</button></div>
+          <div class="panel"><p class="muted">Add prices you observe from a shop or retailer. Keep pack size, unit and location consistent when comparing. Automated retailer feeds are not connected in this version.</p>
+            <div class="table-wrap"><table><thead><tr><th>Item</th><th>Price</th><th>Unit</th><th>Source</th><th>Date</th></tr></thead><tbody id="priceRows"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-budget">
+          <div class="page-intro"><div><h2>Budget forecast</h2><p>Understand spending and your expected month-end total.</p></div></div>
+          <div class="stat-grid">
+            <article class="stat-card"><span>Monthly budget</span><strong id="budgetLimit">₹0</strong></article>
+            <article class="stat-card"><span>Spent this month</span><strong id="budgetSpent">₹0</strong></article>
+            <article class="stat-card"><span>Projected month-end</span><strong id="budgetProjected">—</strong></article>
+            <article class="stat-card"><span>Remaining budget</span><strong id="budgetRemaining">₹0</strong></article>
+          </div>
+          <article class="panel"><h3>Spending progress</h3><div class="progress-track"><div id="budgetProgress" class="progress-fill"></div></div><p id="budgetMessage" class="muted"></p></article>
+          <article class="panel"><h3>Update monthly budget</h3><form id="budgetForm" class="inline-form"><input id="newBudget" type="number" min="0" placeholder="Monthly budget in ₹" required><button class="btn primary">Save budget</button></form></article>
+        </section>
+
+        <section class="page" id="page-shopping">
+          <div class="page-intro"><div><h2>Shopping list</h2><p>Keep your next household purchase organised.</p></div><button class="btn primary" id="addShoppingBtn">＋ Add item</button></div>
+          <div class="panel"><div id="shoppingRows" class="shopping-list empty-state">Your shopping list is empty.</div><div class="action-row"><button class="btn secondary" id="printShoppingBtn">Print list</button><button class="btn secondary" id="clearCompletedBtn">Clear completed</button></div></div>
+        </section>
+
+        <section class="page" id="page-expenses">
+          <div class="page-intro"><div><h2>Household expenses</h2><p>Record and review your household spending.</p></div><button class="btn primary" id="addExpenseBtn">＋ Add expense</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Description</th><th>Category</th><th>Amount</th><th>Date</th><th>Added by</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+        </section>
+
+        <section class="page" id="page-scenarios">
+          <div class="page-intro"><div><h2>Scenario planner</h2><p>Explore how a change in routine may affect household consumption.</p></div></div>
+          <div class="panel">
+            <form id="scenarioForm" class="form-grid">
+              <div><label>Scenario</label><select id="scenarioType"><option value="guests">Extra guests</option><option value="away">Family members away</option><option value="outside">Meals outside home</option><option value="extra">Extra meals at home</option></select></div>
+              <div><label>Number of people affected</label><input id="scenarioPeople" type="number" min="1" value="1" required></div>
+              <div><label>Number of days</label><input id="scenarioDays" type="number" min="1" value="3" required></div>
+              <div><label>Start date</label><input id="scenarioDate" type="date" required></div>
+              <button class="btn primary">Calculate scenario</button>
+            </form>
+            <div id="scenarioResult" class="empty-state">Choose a scenario to estimate its impact.</div>
+          </div>
+          <p class="small muted">Scenario estimates are illustrative adjustments to baseline usage, not observed consumption. Food and non-food items are treated differently.</p>
+        </section>
+
+        <section class="page" id="page-family">
+          <div class="page-intro"><div><h2>Family management</h2><p>View your household and its members.</p></div></div>
+          <div class="panel"><h3 id="familyHeading">Household</h3><p id="familyDetails" class="muted"></p><p class="small">Household ID: <code id="householdIdDisplay"></code></p><button class="btn secondary" id="copyHouseholdId">Copy household ID</button></div>
+          <div class="panel"><h3>Members</h3><div id="memberRows" class="empty-state">Loading members...</div></div>
+          <p class="small muted">For secure invitations, add an invitation workflow backed by a trusted server function before sharing access broadly. The household ID alone should not be treated as an invitation credential.</p>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-intro"><div><h2>Settings</h2><p>Manage your profile and household preferences.</p></div></div>
+          <div class="panel"><h3>Personal profile</h3><form id="profileForm" class="form-grid"><div><label>Display name</label><input id="displayNameInput" required></div><div><label>Email</label><input id="displayEmailInput" disabled></div><button class="btn primary">Save profile</button></form></div>
+          <div class="panel"><h3>Household preferences</h3><form id="householdForm" class="form-grid"><div><label>Household name</label><input id="editFamilyName" required></div><div><label>City</label><input id="editFamilyCity"></div><div><label>Monthly budget (₹)</label><input id="editFamilyBudget" type="number" min="0"></div><button class="btn primary">Save household</button></form></div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="recordDialog" class="modal">
+    <form id="recordForm" method="dialog">
+      <div class="modal-heading"><h2 id="modalTitle">Add record</h2><button type="button" class="icon-btn" id="closeDialog">×</button></div>
+      <div id="modalFields" class="form-grid"></div>
+      <div class="modal-actions"><button type="button" class="btn secondary" id="cancelDialog">Cancel</button><button class="btn primary" id="saveRecordBtn" type="submit">Save record</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
